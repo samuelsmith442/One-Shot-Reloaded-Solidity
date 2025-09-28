@@ -37,31 +37,99 @@ RapBattle is a playful on-chain protocol that lets players mint "Rapper" NFTs, s
 
 This project uses [Foundry](https://book.getfoundry.sh/) for development and testing.
 
-### Build
+### Prerequisites
 
+Before you begin, ensure you have the following installed:
+
+- **Git**: For cloning the repository
+- **Foundry**: Ethereum development toolkit
+  - Install via: `curl -L https://foundry.paradigm.xyz | bash` then `foundryup`
+  - Or visit [Foundry Installation Guide](https://book.getfoundry.sh/getting-started/installation)
+
+### Installation
+
+1. **Clone the repository:**
+   ```shell
+   git clone <your-repo-url>
+   cd One-Shot-Reloaded-Solidity
+   ```
+
+2. **Install dependencies:**
+   ```shell
+   forge install
+   ```
+   This will install all required dependencies including:
+   - OpenZeppelin Contracts (for ERC-20, ERC-721, and security features)
+   - Forge Standard Library (for testing utilities)
+
+3. **Verify installation:**
+   ```shell
+   forge build
+   ```
+   If successful, you should see compilation output with no errors.
+
+### Development Commands
+
+#### Build the project
 ```shell
-$ forge build
+forge build
 ```
 
-### Test
-
+#### Run tests
 ```shell
-$ forge test
+# Run all tests
+forge test
+
+# Run tests with verbosity (shows console.log output)
+forge test -vv
+
+# Run specific test file
+forge test --match-path test/RapBattle.t.sol
+
+# Run tests with gas reporting
+forge test --gas-report
 ```
 
-### Deploy
-
-Set your private key as an environment variable:
-
+#### Code formatting
 ```shell
-$ export PRIVATE_KEY=your_private_key
+# Format all Solidity files
+forge fmt
 ```
 
-Deploy to a network:
+### Deployment
 
+#### Local Development
 ```shell
-$ forge script script/DeployRapBattle.s.sol:DeployRapBattle --rpc-url <your_rpc_url> --broadcast
+# Start local Anvil node
+anvil
+
+# In another terminal, deploy to local network
+forge script script/DeployRapBattle.s.sol:DeployRapBattle --rpc-url http://localhost:8545 --broadcast --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 ```
+
+#### Testnet/Mainnet Deployment
+1. **Set up environment variables:**
+   ```shell
+   # Create .env file (never commit this!)
+   echo "PRIVATE_KEY=your_private_key_here" > .env
+   echo "RPC_URL=your_rpc_url_here" >> .env
+
+   # Load environment variables
+   source .env
+   ```
+
+2. **Deploy to network:**
+   ```shell
+   forge script script/DeployRapBattle.s.sol:DeployRapBattle --rpc-url $RPC_URL --broadcast --private-key $PRIVATE_KEY --verify
+   ```
+
+### Project Structure Overview
+- `src/`: Smart contract source files
+- `test/`: Test files
+- `script/`: Deployment and utility scripts
+- `lib/`: Dependencies (managed by Foundry)
+- `out/`: Compiled contract artifacts
+- `cache/`: Build cache files
 
 ## Usage Flow
 
